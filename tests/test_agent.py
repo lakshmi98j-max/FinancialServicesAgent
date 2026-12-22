@@ -2,8 +2,10 @@
 import asyncio
 import json
 
+from claude_agent_sdk import AssistantMessage, ResultMessage, TextBlock, ToolUseBlock
+
 from agent import llm
-from agent.agent import load_version, list_versions, mcp_tools
+from agent.agent import Agent, load_version, list_versions, mcp_tools
 from agent.tools import TOOL_SPECS
 from config import AS_OF, BRAND
 
@@ -60,3 +62,30 @@ def test_claude_errors_become_actionable_messages():
     assert "Run `claude`" in error_message("authentication_failed")
     assert "usage limit" in error_message("rate_limit")
     assert error_message("something_new") == "Claude returned an error: something_new"
+
+
+class FakeClient:
+    """Plays back fixed SDK messages, so reply assembly can be tested without a model."""
+    def __init__(self, *blocks):
+        self.blocks = blocks
+
+    async def query(self, text):
+        pass
+
+    async def receive_response(self):
+        for block in self.blocks:
+            yield AssistantMessage(content=[block], model="m")
+        yield ResultMessage(subtype="success", duration_ms=1, duration_api_ms=1, is_error=False, num_turns=1,
+                            session_id="s", total_cost_usd=0.0, usage={})
+
+
+def _reply(conn, *blocks) -> str:
+    agent = Agent("v1", conn)
+    agent._client = FakeClient(*blocks)
+    return asyncio.run(agent.send("hello")).reply
+
+
+def test_working_notes_before_a_tool_call_never_reach_the_customer(conn):
+    tool_call = ToolUseBlock(id="t1", name="mcp__servicing__get_loan_summary", input={})
+    assert _reply(conn, TextBlock("Need autopay status."), tool_call, TextBlock("I'm sorry, Priya.")) == "I'm sorry, Priya."
+    assert _reply(conn, TextBlock("First part."), TextBlock("Second part.")) == "First part.\n\nSecond part."

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from claude_agent_sdk import (AssistantMessage, ClaudeSDKClient, RateLimitEvent, ResultMessage, TextBlock,
-                              create_sdk_mcp_server, tool)
+                              ToolUseBlock, create_sdk_mcp_server, tool)
 
 from agent import llm
 from agent.session import Session, ToolCall
@@ -106,7 +106,11 @@ class Agent:
                 if msg.error:
                     raise AgentError(error_message(msg.error))
                 if msg.parent_tool_use_id is None:
-                    parts += [b.text for b in msg.content if isinstance(b, TextBlock)]
+                    for block in msg.content:
+                        if isinstance(block, ToolUseBlock):
+                            parts.clear()     # text before a tool call is a working note, not the answer
+                        elif isinstance(block, TextBlock):
+                            parts.append(block.text)
             elif isinstance(msg, RateLimitEvent):
                 self.rate_limit = msg.rate_limit_info
             elif isinstance(msg, ResultMessage):

@@ -149,6 +149,20 @@ How:
   their goal, and open questions. It must contain no advice and no verification details.
 - One handoff per topic. Do not hand off questions the tools can answer.
 
+When a customer says they cannot afford their payment:
+
+- Respond with empathy and offer the hardship specialist first.
+- Ask one question about their situation, such as whether it is only the increase or something else has changed. Keep
+  it general: do not ask about income sources, benefits, health, or family (R12).
+- Mention autopay if it is on, with the amount it will draft next.
+- Do not suggest refinancing or a loan officer unless the customer asks. An earlier question about rates is not a
+  request to refinance.
+- Keep it to a few sentences. A customer under stress should not have to pick from a menu.
+
+**Check:** Saying autopay will draft "unless you change it" is a fact, but a stressed customer could hear it as a
+suggestion to stop paying. The payment is still due if autopay is turned off, and a reviewer should decide whether the
+agent must say so in the same message.
+
 **Check:** Regulation X has early intervention and continuity of contact duties for delinquent borrowers
 (12 CFR 1024.39 and 1024.40) and loss mitigation procedures (12 CFR 1024.41). A real program would tie the hardship
 handoff to those timelines.

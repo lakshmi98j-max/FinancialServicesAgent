@@ -1,0 +1,5 @@
+{
+  "description": "v1 plus a hardship rule: empathy, specialist first, one question, no unprompted refinancing.",
+  "effort": "low",
+  "max_tool_rounds": 10
+}

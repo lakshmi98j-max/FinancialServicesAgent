@@ -8,7 +8,7 @@ with a clean summary. A tau-bench style evaluation harness measures it.
 The use cases mirror the lending work Sierra has described publicly: loan status and payments, help with stalled home
 equity applications, and routing to licensed loan officers.
 
-> Work in progress. The mock world, tools, policy, agent v1, and chat interfaces are done. The evaluation harness,
+> Work in progress. The mock world, tools, policy, agent v1 and v2, and chat interfaces are done. The evaluation harness,
 > later agent versions, results, and the full write-up follow.
 
 **Fictional company. Illustrative policy. Not financial or legal advice.** All customers, loans, and addresses are
@@ -24,6 +24,7 @@ invented. The company name is set in one place, `config.py`.
 | `agent/llm.py` | The one place that talks to Claude, through the Claude Agent SDK |
 | `agent/agent.py` | One conversation: Claude session, tool wiring, trace of every tool call |
 | `agent/versions/v1/` | The baseline agent: one plain system prompt plus the tools |
+| `agent/versions/v2/` | v1 plus a hardship rule, added after hand testing showed v1 pushing refinancing on customers who said they could not pay |
 | `agent/chat.py` | Command-line chat |
 | `ui/app.py` | Streamlit demo with a side panel of tool calls, policy rules, and records written |
 | `tests/` | Unit tests for the seed, every tool, and the agent wiring. No model calls |
@@ -56,7 +57,7 @@ Requires Python 3.11 or newer.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m mockworld.seed        # builds data/lender.db, which is not committed
-pytest                          # 101 tests, no model calls
+pytest                          # 102 tests, no model calls
 ```
 
 The agent calls Claude through the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), which
